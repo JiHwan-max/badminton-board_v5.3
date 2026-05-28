@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1e1e" />
+      <stop offset="100%" stop-color="#0f0f0f" />
+    </linearGradient>
+    <linearGradient id="court-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#005A36" />
+      <stop offset="100%" stop-color="#004D32" />
+    </linearGradient>
+    <linearGradient id="shuttle-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFCA3A" />
+      <stop offset="100%" stop-color="#FF595E" />
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="512" height="512" rx="100" fill="url(#bg-grad)" />
+  <rect x="20" y="20" width="472" height="472" rx="80" fill="none" stroke="#2d2d2d" stroke-width="6" />
+  
+  <!-- Court Symbol -->
+  <rect x="80" y="80" width="352" height="352" rx="20" fill="url(#court-grad)" stroke="#FFFFFF" stroke-width="8" />
+  <line x1="256" y1="80" x2="256" y2="432" stroke="#FFFFFF" stroke-width="6" />
+  <line x1="80" y1="256" x2="432" y2="256" stroke="#FFFFFF" stroke-width="6" />
+  <rect x="110" y="110" width="292" height="292" rx="10" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="4" />
+
+  <!-- Magnetic Board Shuttlecock/Magnet Concept Symbol -->
+  <circle cx="256" cy="256" r="60" fill="url(#shuttle-grad)" stroke="#FFFFFF" stroke-width="6" />
+  <!-- Racket/Magnet Cross Lines -->
+  <path d="M220,256 L292,256" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+  <path d="M256,220 L256,292" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+  
+  <!-- Text -->
+  <text x="256" y="470" font-family="'Outfit', 'Noto Sans KR', sans-serif" font-size="28" font-weight="900" fill="#FFCA3A" text-anchor="middle">BADMINTON</text>
+</svg>

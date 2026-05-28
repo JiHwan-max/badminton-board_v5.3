@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>배드민턴 자석 보드판 V5.1 (그리드 스냅 & 그룹 매칭 완벽 탑재)</title>
+  <meta name="description" content="배드민턴 코트 매칭 및 대기 명단 관리를 위한 모바일 터치 최적화 웹 자석 보드판">
+  <meta name="theme-color" content="#1e1e1e">
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 전체 화면을 감싸고 비율에 따라 확대/축소하는 컨테이너 -->
+  <div id="scale-wrapper">
+    <div id="board-container">
+      
+      <!-- 상단 바 메뉴 -->
+      <header class="top-bar">
+        <div class="input-group">
+          <label for="name-input">이름:</label>
+          <input type="text" id="name-input" placeholder="이름 입력" autocomplete="off" maxlength="8">
+        </div>
+        
+        <div class="color-group">
+          <label>색상:</label>
+          <div class="color-options">
+            <label class="color-option-label" style="background-color: #FF595E;">
+              <input type="radio" name="magnet-color" value="#FF595E" checked>
+              <span class="checkmark"></span>
+            </label>
+            <label class="color-option-label" style="background-color: #1982C4;">
+              <input type="radio" name="magnet-color" value="#1982C4">
+              <span class="checkmark"></span>
+            </label>
+            <label class="color-option-label" style="background-color: #FF70A6;">
+              <input type="radio" name="magnet-color" value="#FF70A6">
+              <span class="checkmark"></span>
+            </label>
+            <label class="color-option-label" style="background-color: #8AC926;">
+              <input type="radio" name="magnet-color" value="#8AC926">
+              <span class="checkmark"></span>
+            </label>
+            <label class="color-option-label" style="background-color: #FFFFFF;">
+              <input type="radio" name="magnet-color" value="#FFFFFF">
+              <span class="checkmark"></span>
+            </label>
+          </div>
+        </div>
+        
+        <button id="add-btn" class="btn-add">자석 추가 (+)</button>
+        
+        <div class="info-tip">
+          <span>📱 태블릿/모바일: 자석을 길게 누르거나 더블 탭하면 삭제됩니다.</span>
+        </div>
+      </header>
+
+      <!-- 메인 캔버스 보드판 영역 -->
+      <main id="board-canvas">
+        
+        <!-- 4개 코트 구역 -->
+        <div class="courts-grid">
+          <!-- 1코트 -->
+          <div class="court-card" id="court-0" data-index="0">
+            <svg class="court-lines" viewBox="0 0 550 405">
+              <rect x="0" y="0" width="550" height="405" fill="none" stroke="rgba(255, 255, 255, 0.8)" stroke-width="3"/>
+              <rect x="44" y="40.5" width="462" height="324" fill="none" stroke="rgba(255, 255, 255, 0.6)" stroke-width="1.5"/>
+              <line x1="275" y1="40.5" x2="275" y2="364.5" stroke="rgba(255, 255, 255, 0.6)" stroke-width="1.5"/>
+              <line x1="44" y1="202.5" x2="506" y2="202.5" stroke="rgba(255, 255, 255, 0.6)" stroke-width="1.5"/>
+            </svg>
+            <div class="court-overlay">
+              <div class="court-header">
+                <span class="court-title">1 코트</span>
+                <span class="court-timer" id="timer-label-0">00:00</span>
+              </div>
+              <div class="court-controls">
+                <button class="btn-ctrl btn-start" onclick="app.startTimer(0)">시작</button>
+                <button class="btn-ctrl btn-stop" onclick="app.stopTimer(0)">종료</button>
+                <button class="btn-ctrl btn-clear" onclick="app.clearCourt(0)">클리어</button>
+              </div>
+            </div>
+            <!-- 코트 선택 매칭 오버레이 -->
+            <div class="court-match-overlay">
+              <button class="btn-match-select" id="court-select-btn-0" onclick="app.assignQueueToCourt(0)">이 코트에 배정<br><span></span></button>
+            </div>
+          </div>
+          
+          <!-- 2코트 -->
+          <div class="court-card" id="court-1" data-index="1">
+            <svg class="court-lines" viewBox="0 0 550 405">
+              <rect x="0" y="0" width="550" height="405" fill="none" stroke="rgba(255, 255, 255, 0.8)" stroke-width="3"/>
+              <rect x="44" y="40.5" width="462" height="324" fill="none" stroke="rgba(255, 255, 255, 0.6)" stroke-width="1.5"/>
+              <line x1="275" y1="40.5" x2="275" y2="364.5" stroke="rgba(255, 255, 255, 0.6)" stroke-width="1.5"/>
+              <line x1="44" y1="202.5" x2="506" y2="202.5" stroke="rgba(255, 255, 255, 0.6)" stroke-width="1.5"/>
+            </svg>
+            <div class="court-overlay">
+              <div class="court-header">
+                <span class="court-title">2 코트</span>
+                <span class="court-timer" id="timer-label-1">00:00</span>
+              </div>
+              <div class="court-controls">
+                <button class="btn-ctrl btn-start" onclick="app.startTimer(1)">시작</button>
+                <button class="btn-ctrl btn-stop" onclick="app.stopTimer(1)">종료</button>
+                <button class="btn-ctrl btn-clear" onclick="app.clearCourt(1)">클리어</button>
+              </div>
+            </div>
+            <!-- 코트 선택 매칭 오버레이 -->
+            <div class="court-match-overlay">
+              <button class="btn-match-select" id="court-select-btn-1" onclick="app.assignQueueToCourt(1)">이 코트에 배정<br><span></span></button>
+            </div>
+          </div>
+          
+          <!-- 3코트 -->
+          <div class="court-card" id="court-2" data-index="2">
+            <svg class="court-lines" viewBox="0 0 550 405">
+              <rect x="0" y="0" width="550" height="405" fill="none" stroke="rgba(255, 255, 255, 0.8)" stroke-width="3"/>
+              <rect x="44" y="40.5" width="462" height="324" fill="none" stroke="rgba(255, 255, 255, 0.6)" stroke-width="1.5"/>
+              <line x1="275" y1="40.5" x2="275" y2="364.5" stroke="rgba(255, 255, 255, 0.6)" stroke-width="1.5"/>
+              <line x1="44" y1="202.5" x2="506" y2="202.5" stroke="rgba(255, 255, 255, 0.6)" stroke-width="1.5"/>
+            </svg>
+            <div class="court-overlay">
+              <div class="court-header">
+                <span class="court-title">3 코트</span>
+                <span class="court-timer" id="timer-label-2">00:00</span>
+              </div>
+              <div class="court-controls">
+                <button class="btn-ctrl btn-start" onclick="app.startTimer(2)">시작</button>
+                <button class="btn-ctrl btn-stop" onclick="app.stopTimer(2)">종료</button>
+                <button class="btn-ctrl btn-clear" onclick="app.clearCourt(2)">클리어</button>
+              </div>
+            </div>
+            <!-- 코트 선택 매칭 오버레이 -->
+            <div class="court-match-overlay">
+              <button class="btn-match-select" id="court-select-btn-2" onclick="app.assignQueueToCourt(2)">이 코트에 배정<br><span></span></button>
+            </div>
+          </div>
+          
+          <!-- 4코트 -->
+          <div class="court-card" id="court-3" data-index="3">
+            <svg class="court-lines" viewBox="0 0 550 405">
+              <rect x="0" y="0" width="550" height="405" fill="none" stroke="rgba(255, 255, 255, 0.8)" stroke-width="3"/>
+              <rect x="44" y="40.5" width="462" height="324" fill="none" stroke="rgba(255, 255, 255, 0.6)" stroke-width="1.5"/>
+              <line x1="275" y1="40.5" x2="275" y2="364.5" stroke="rgba(255, 255, 255, 0.6)" stroke-width="1.5"/>
+              <line x1="44" y1="202.5" x2="506" y2="202.5" stroke="rgba(255, 255, 255, 0.6)" stroke-width="1.5"/>
+            </svg>
+            <div class="court-overlay">
+              <div class="court-header">
+                <span class="court-title">4 코트</span>
+                <span class="court-timer" id="timer-label-3">00:00</span>
+              </div>
+              <div class="court-controls">
+                <button class="btn-ctrl btn-start" onclick="app.startTimer(3)">시작</button>
+                <button class="btn-ctrl btn-stop" onclick="app.stopTimer(3)">종료</button>
+                <button class="btn-ctrl btn-clear" onclick="app.clearCourt(3)">클리어</button>
+              </div>
+            </div>
+            <!-- 코트 선택 매칭 오버레이 -->
+            <div class="court-match-overlay">
+              <button class="btn-match-select" id="court-select-btn-3" onclick="app.assignQueueToCourt(3)">이 코트에 배정<br><span></span></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 사이드바 대기 구역 -->
+        <aside class="sidebar-zones">
+          
+          <!-- 상단: 인게임 대기열 (각 슬롯 최대 4명 수용, 2열 배치) -->
+          <div class="zone-card in-game-zone" id="in-game-zone">
+            <div class="zone-header">
+              <h2 class="zone-title">🎮 인게임 대기열 (각 칸 최대 4명)</h2>
+            </div>
+            
+            <div class="in-game-columns">
+              <!-- 좌측 열: 1~5번 슬롯 -->
+              <div class="queue-col">
+                <div class="queue-slot" data-index="0">
+                  <span class="slot-num">1</span>
+                  <button class="btn-slot-match" id="match-btn-0" disabled onclick="app.enterCourtSelectionForSlot(0)">➡️</button>
+                </div>
+                <div class="queue-slot" data-index="1">
+                  <span class="slot-num">2</span>
+                  <button class="btn-slot-match" id="match-btn-1" disabled onclick="app.enterCourtSelectionForSlot(1)">➡️</button>
+                </div>
+                <div class="queue-slot" data-index="2">
+                  <span class="slot-num">3</span>
+                  <button class="btn-slot-match" id="match-btn-2" disabled onclick="app.enterCourtSelectionForSlot(2)">➡️</button>
+                </div>
+                <div class="queue-slot" data-index="3">
+                  <span class="slot-num">4</span>
+                  <button class="btn-slot-match" id="match-btn-3" disabled onclick="app.enterCourtSelectionForSlot(3)">➡️</button>
+                </div>
+                <div class="queue-slot" data-index="4">
+                  <span class="slot-num">5</span>
+                  <button class="btn-slot-match" id="match-btn-4" disabled onclick="app.enterCourtSelectionForSlot(4)">➡️</button>
+                </div>
+              </div>
+              <!-- 우측 열: 6~10번 슬롯 -->
+              <div class="queue-col">
+                <div class="queue-slot" data-index="5">
+                  <span class="slot-num">6</span>
+                  <button class="btn-slot-match" id="match-btn-5" disabled onclick="app.enterCourtSelectionForSlot(5)">➡️</button>
+                </div>
+                <div class="queue-slot" data-index="6">
+                  <span class="slot-num">7</span>
+                  <button class="btn-slot-match" id="match-btn-6" disabled onclick="app.enterCourtSelectionForSlot(6)">➡️</button>
+                </div>
+                <div class="queue-slot" data-index="7">
+                  <span class="slot-num">8</span>
+                  <button class="btn-slot-match" id="match-btn-7" disabled onclick="app.enterCourtSelectionForSlot(7)">➡️</button>
+                </div>
+                <div class="queue-slot" data-index="8">
+                  <span class="slot-num">9</span>
+                  <button class="btn-slot-match" id="match-btn-8" disabled onclick="app.enterCourtSelectionForSlot(8)">➡️</button>
+                </div>
+                <div class="queue-slot" data-index="9">
+                  <span class="slot-num">10</span>
+                  <button class="btn-slot-match" id="match-btn-9" disabled onclick="app.enterCourtSelectionForSlot(9)">➡️</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 하단: 일반 대기석 & 레슨 대기석 (나란히 배치) -->
+          <div class="sidebar-bottom-row">
+            <!-- 일반 대기석 (좌측) -->
+            <div class="zone-card general-zone" id="general-zone">
+              <h2 class="zone-title">👥 일반 대기석 (스냅)</h2>
+              <div class="zone-placeholder">여기에 자석을 놓으세요</div>
+            </div>
+
+            <!-- 레슨 대기 구역 (우측, 1~20번 1명씩 수용) -->
+            <div class="zone-card lesson-zone" id="lesson-zone">
+              <h2 class="zone-title">🏸 레슨 대기열 (1~20)</h2>
+              <div class="lesson-columns">
+                <!-- 좌측 슬롯 1~10 -->
+                <div class="lesson-col">
+                  <div class="lesson-slot" data-index="0"><span class="lslot-num">1</span></div>
+                  <div class="lesson-slot" data-index="1"><span class="lslot-num">2</span></div>
+                  <div class="lesson-slot" data-index="2"><span class="lslot-num">3</span></div>
+                  <div class="lesson-slot" data-index="3"><span class="lslot-num">4</span></div>
+                  <div class="lesson-slot" data-index="4"><span class="lslot-num">5</span></div>
+                  <div class="lesson-slot" data-index="5"><span class="lslot-num">6</span></div>
+                  <div class="lesson-slot" data-index="6"><span class="lslot-num">7</span></div>
+                  <div class="lesson-slot" data-index="7"><span class="lslot-num">8</span></div>
+                  <div class="lesson-slot" data-index="8"><span class="lslot-num">9</span></div>
+                  <div class="lesson-slot" data-index="9"><span class="lslot-num">10</span></div>
+                </div>
+                <!-- 우측 슬롯 11~20 -->
+                <div class="lesson-col">
+                  <div class="lesson-slot" data-index="10"><span class="lslot-num">11</span></div>
+                  <div class="lesson-slot" data-index="11"><span class="lslot-num">12</span></div>
+                  <div class="lesson-slot" data-index="12"><span class="lslot-num">13</span></div>
+                  <div class="lesson-slot" data-index="13"><span class="lslot-num">14</span></div>
+                  <div class="lesson-slot" data-index="14"><span class="lslot-num">15</span></div>
+                  <div class="lesson-slot" data-index="15"><span class="lslot-num">16</span></div>
+                  <div class="lesson-slot" data-index="16"><span class="lslot-num">17</span></div>
+                  <div class="lesson-slot" data-index="17"><span class="lslot-num">18</span></div>
+                  <div class="lesson-slot" data-index="18"><span class="lslot-num">19</span></div>
+                  <div class="lesson-slot" data-index="19"><span class="lslot-num">20</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        </aside>
+      </main>
+
+      <!-- 드래그 중인 자석들이 자유롭게 떠다닐 수 있는 레이어 -->
+      <div id="magnet-layer"></div>
+
+      <!-- 하단 드래그하여 삭제할 수 있는 휴지통 구역 (모바일 편의성) -->
+      <div id="trash-zone" class="trash-zone">
+        <span>🗑️ 여기에 놓으면 삭제됩니다</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 자석 편집 모달 -->
+  <div id="edit-modal" class="modal-overlay">
+    <div class="modal-content">
+      <h3 class="modal-title">자석 정보 편집</h3>
+      
+      <div class="modal-field">
+        <label for="edit-name-input">이름</label>
+        <input type="text" id="edit-name-input" maxlength="8" autocomplete="off">
+      </div>
+      
+      <div class="modal-field">
+        <label>색상</label>
+        <div class="edit-color-options">
+          <label class="edit-color-label" style="background-color: #FF595E;"><input type="radio" name="edit-magnet-color" value="#FF595E"><span class="edit-checkmark"></span></label>
+          <label class="edit-color-label" style="background-color: #1982C4;"><input type="radio" name="edit-magnet-color" value="#1982C4"><span class="edit-checkmark"></span></label>
+          <label class="edit-color-label" style="background-color: #FF70A6;"><input type="radio" name="edit-magnet-color" value="#FF70A6"><span class="edit-checkmark"></span></label>
+          <label class="edit-color-label" style="background-color: #8AC926;"><input type="radio" name="edit-magnet-color" value="#8AC926"><span class="edit-checkmark"></span></label>
+          <label class="edit-color-label" style="background-color: #FFFFFF;"><input type="radio" name="edit-magnet-color" value="#FFFFFF"><span class="edit-checkmark"></span></label>
+        </div>
+      </div>
+      
+      <div class="modal-field">
+        <label>경기 횟수</label>
+        <div class="edit-count-group">
+          <button type="button" id="edit-count-minus" class="btn-count-adjust">-</button>
+          <input type="number" id="edit-count-input" min="0" value="0">
+          <button type="button" id="edit-count-plus" class="btn-count-adjust">+</button>
+        </div>
+      </div>
+      
+      <div class="modal-buttons">
+        <button id="modal-delete-btn" class="btn-modal-del">삭제</button>
+        <div class="modal-right-buttons">
+          <button id="modal-cancel-btn" class="btn-modal-cancel">취소</button>
+          <button id="modal-save-btn" class="btn-modal-save">저장</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>

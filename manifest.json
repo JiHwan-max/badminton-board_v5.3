@@ -1,0 +1,24 @@
+{
+  "name": "배드민턴 자석 보드판 V5.1",
+  "short_name": "배드민턴 보드",
+  "description": "배드민턴 코트 매칭 및 대기 명단 관리를 위한 모바일 터치 최적화 웹 자석 보드판",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#1e1e1e",
+  "theme_color": "#1e1e1e",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
